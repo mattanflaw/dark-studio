@@ -47,3 +47,5 @@ function generateSong() {
 
 document.getElementById('gen').addEventListener('click', generateSong);
 generateSong();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
