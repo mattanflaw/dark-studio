@@ -1,0 +1,57 @@
+(function () {
+  if (typeof STYLES !== 'undefined' && !STYLES.some(s => s.id === 'memphis')) {
+    STYLES.unshift({
+      id: 'memphis',
+      name: 'Dark Memphis',
+      bpm: '130',
+      R: { kk:, ks:, sn:, cl: 1, hg: 2, hd: 0.12, rl: 2, rm: 3, op:, pc: 0.15, d8: 0.4, lg: 0.75, sl: 0.45, sy: 0.75 },
+      pg:,
+      ry:,
+      in: ['Bell', 'Strings'],
+      pf: 'Dirty',
+      st: 0.65,
+      gl: 0.25
+    });
+  }
+
+  let taps = [];
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:9999;display:flex;gap:6px';
+
+  const tapBtn = document.createElement('button');
+  tapBtn.textContent = 'TAP 130';
+  tapBtn.style.cssText = 'background:#000;color:#fff;border:1px solid #555;padding:8px 12px;font:13px system-ui';
+  tapBtn.addEventListener('pointerdown', () => {
+    const now = performance.now();
+    if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
+    taps.push(now);
+    if (taps.length > 6) taps.shift();
+    if (taps.length > 1) {
+      const avg = (taps[taps.length - 1] - taps[0]) / (taps.length - 1);
+      const bpm = Math.min(220, Math.max(60, Math.round(60000 / avg)));
+      if (typeof S !== 'undefined') S.bpm = bpm;
+      const bpmInput = document.getElementById('bpm');
+      if (bpmInput) bpmInput.value = bpm;
+      tapBtn.textContent = 'TAP ' + bpm;
+      if (typeof save === 'function') save();
+      if (typeof renderSong === 'function') renderSong();
+    }
+  });
+  bar.appendChild(tapBtn);
+
+  [2, 4, 8].forEach(n => {
+    const b = document.createElement('button');
+    b.textContent = n + 'm';
+    b.style.cssText = 'background:#000;color:#fff;border:1px solid #444;padding:8px 10px;font:13px system-ui';
+    b.onclick = () => {
+      if (typeof S !== 'undefined' && S.song && S.song[sb]) {
+        S.song[sb].bars = n;
+        if (typeof save === 'function') save();
+        if (typeof renderSong === 'function') renderSong();
+      }
+    };
+    bar.appendChild(b);
+  });
+
+  document.body.appendChild(bar);
+})();

@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Studio</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:sans-serif;overflow:hidden}
+#pg1,#pg2,#pg3,#pg4{display:flex;flex-direction:column;height:calc(100% - 50px);padding:6px 8px;box-sizing:border-box;gap:5px;overflow-y:auto}#pg2,#pg3,#pg4{display:none}.lrow{display:flex;gap:6px;align-items:center}.lrow label{width:112px;font-size:12px;color:#ccc}.lrow span{width:58px;text-align:right;font-size:11px;color:#bbb}.pl{box-shadow:0 0 0 2px #ff3347}#tl button{height:44px;flex:none;font-size:11px;padding:0 8px}
+.row{display:flex;gap:4px;align-items:center}
+select,button,input{background:#0b0b0b;color:#fff;border:1px solid #4a0d14;border-radius:9px;height:34px;font-size:12px;min-width:0}
+select{flex:1;padding:0 2px}button{padding:0 8px;flex:none}input[type=range]{flex:1;accent-color:#9b111e;padding:0}
+#play{width:46px;background:#9b111e;border-color:#9b111e;font-size:16px}#rs{width:38px}#rec{width:38px;color:#ff3347}#rec.on{background:#9b111e;color:#fff}
+#un{width:44px}#un:disabled{opacity:.35}.fx{flex:1}
+.sel{border-color:#ff3347;background:#1a0508}.tab.on{border-color:#ff3347;background:#1a0508}
+#bars{overflow-x:auto;flex:1}#bars button{height:30px;min-width:32px;padding:0}
+.sec{font-size:10px;color:#888;letter-spacing:.5px;margin:2px 0 0}
+.tr{display:flex;gap:2px;align-items:center}
+.lb{width:44px;font-size:10px;color:#ccc;text-align:left;background:none;border:0;padding:0;height:20px}.lb.m{color:#555;text-decoration:line-through}
+.st,.cc{flex:1;height:20px;background:#0e0b12;border-radius:3px;font-size:9px;display:flex;align-items:center;justify-content:center}
+.g{margin-left:3px}.b{background:#16101f}.on2{background:#9b111e}.ph{outline:2px solid #ff3347;outline-offset:-2px}
+.cc{height:24px}.cc.in,.mc.in{background:#15101f}.cc.root,.mc.root{background:#24123a}.cc.s,.mc.s{background:#9b111e}.cc.t,.mc.t{background:#5a0c14}.cc.sl{outline:2px solid #fff;outline-offset:-2px}
+.mr{display:flex;gap:1px;margin-bottom:1px}.mc{flex:1;height:9px;background:#0e0b12;border-radius:2px}.mc.g{margin-left:3px}
+#mini{padding:4px;border:1px solid #2a0a0e;border-radius:10px}
+.rl{width:34px;font-size:10px;color:#777;text-align:right;padding-right:3px}.rl.r{color:#ff3347}
+.pads{display:flex;gap:4px}.pad,.key{flex:1;height:40px;padding:0;font-size:11px}.key{height:36px;font-size:10px}.key.sh{background:#1a1a1a}
+.hint{font-size:11px;color:#777;text-align:center}.lab{font-size:11px;color:#aaa;width:62px}.lab2{font-size:12px;color:#ccc;margin-top:8px}
+.seed{font-size:11px;color:#777;width:70px;text-align:right}
+.ov{position:fixed;inset:0;background:#000;z-index:5;display:none;flex-direction:column;gap:6px;padding:8px;overflow:auto;box-sizing:border-box}.ov.show{display:flex}
+#nav{position:fixed;left:0;right:0;bottom:0;height:50px;background:#000;border-top:1px solid #2a0a0e;display:flex;gap:6px;padding:6px 8px;box-sizing:border-box;z-index:4}#nav button{flex:1;height:36px}
+#toast{position:fixed;left:16px;right:16px;bottom:64px;background:#1a0508;border:1px solid #ff3347;border-radius:12px;padding:10px;font-size:13px;display:none;z-index:9;text-align:center}
+.card{border:1px solid #2a0a0e;border-radius:12px;padding:8px}.card b{font-size:14px}.card .tg{font-size:10px;color:#888}.card pre{margin:4px 0;font-size:10px;color:#bbb;white-space:pre-wrap;font-family:monospace}.card .row button{height:30px;font-size:11px;flex:1;padding:0}
+#lty button,#lst button{height:28px;font-size:11px;padding:0 10px;white-space:nowrap}.lib{height:22px;font-size:11px;padding:0 8px}
+</style></head><body><div id="pg1">
+<div class="row"><button id="rs" aria-label="Restart">⏮</button><button id="play" aria-label="Play">▶</button><button id="rec" aria-label="Record">●</button><button id="un" aria-label="Undo" disabled>↶</button><button id="lp" class="fx">Loop: 4 bars</button><button id="tap">Tap</button></div>
+<div class="row"><input id="bpm" type="range" min="60" max="200" value="112"><span id="bv" style="width:28px;font-size:12px">112</span></div>
+<div class="row"><select id="sty" style="flex:1.7"></select><select id="ky" style="flex:.7"></select><select id="md" style="flex:1"></select><select id="pf" style="flex:.9"></select></div>
+<div class="row"><div id="bars" class="row"></div><button id="cp">Copy →</button><button id="clr">Clear</button><button id="cfb" aria-label="Settings">⚙</button></div>
+<div class="sec">GENERATE</div>
+<div class="row"><select id="sg"><option value="">Style for 🎲 buttons: free</option></select></div>
+<div class="row"><button id="vp">◀</button><span id="vn" style="flex:1;text-align:center;font-size:12px">808 variants · tap ▶</span><button id="vx">▶</button></div>
+<div class="row"><button id="g8" class="fx">808 🎲</button><button id="gd" class="fx">Drums 🎲</button><button id="ev" class="fx">Evolve</button><button id="rst" class="fx">Restore</button></div>
+<div class="sec row"><span style="flex:1">DRUMS · <b id="nmD"></b></span><button class="lib" data-t="beat">Library</button></div>
+<div id="board" style="display:flex;flex-direction:column;gap:3px"></div>
+<div class="sec row"><span style="flex:1">808 · <b id="nm8"></b> · tap grid to edit</span><button class="lib" data-t="808">Library</button></div>
+<div id="mini"></div>
+<div class="sec row"><span style="flex:1">MELODY · <b id="nmM"></b></span><button class="lib" data-t="mel">Library</button></div>
+<div class="row"><select id="mpg" style="flex:1.7"></select><select id="mry" style="flex:1"></select><select id="min" style="flex:1"></select></div>
+<div class="row"><button id="mgn" class="fx">Chords 🎲</button><button id="mmu" class="fx">Mute</button><button id="mcl" class="fx">Clear</button><button id="moc" class="fx">Oct 0</button></div>
+<div class="hint" id="mtx">Pick a progression or roll the dice.</div>
+<div class="pads" id="pads"></div>
+<div class="sec">EXPORT</div>
+<div class="row"><input id="ttl" placeholder="Title (file name)" maxlength="30" style="flex:1.4;padding:0 8px"><select id="exf" style="flex:.7"><option value="mp3">MP3</option><option value="wav">WAV</option></select><select id="exr" style="flex:.9"><option value="1">1 loop</option><option value="2" selected>2 loops</option><option value="4">4 loops</option></select></div>
+<div class="row"><button id="ex" class="fx" style="flex:1.4">Export</button><button id="bb" class="fx">Open BiepBop</button></div><div class="hint" id="exs"></div>
+<div class="ov" id="ed"><div class="row"><b style="flex:1">808 editor</b><button id="oc">Octave: 0</button><button id="edx">✕</button></div>
+<div id="roll" style="display:flex;flex-direction:column;gap:2px"></div>
+<div class="row"><span class="lab">New note</span><span id="lens" class="row" style="flex:1"></span></div>
+<div class="row"><button id="gl" style="flex:1">Glide</button><button id="lm">Len −</button><button id="lpl">Len +</button><button id="dl">Delete</button></div>
+<div class="hint" id="info">Tap an empty cell to add a note, tap a note to select it.</div>
+<div class="row"><span class="lab">Saturation</span><input id="sat" type="range" min="0" max="100"></div>
+<div class="row"><span class="lab">Glide time</span><input id="gt" type="range" min="5" max="60"></div>
+<div class="pads" id="keys" style="gap:2px"></div></div>
+<div class="ov" id="cf"><div class="row"><b style="flex:1">Generator settings</b><button id="cfx">✕</button></div>
+<div class="lab2">Random 808</div><div class="row"><span class="lab">Density</span><input id="d8" type="range" min="0" max="100" value="50"></div>
+<div class="row"><span class="lab">Slides</span><input id="sl8" type="range" min="0" max="100" value="40"></div>
+<div class="row"><span class="lab">Kick sync</span><input id="sy8" type="range" min="0" max="100" value="70"></div>
+<div class="row"><span class="hint" style="flex:1;text-align:left">Last seed</span><span class="seed" id="sd8"></span></div>
+<div class="lab2">Random drums (snare and clap stay on the backbeat)</div>
+<div class="row"><span class="lab">Hat density</span><input id="hd" type="range" min="0" max="100" value="30"></div>
+<div class="row"><span class="lab">Hat rolls</span><input id="rl" type="range" min="0" max="100" value="40"></div>
+<div class="row"><span class="hint" style="flex:1;text-align:left">Last seed</span><span class="seed" id="sdd"></span></div>
+<div class="hint" style="margin-top:10px">● + play records the pads and keys live. Every change can be undone with ↶ (last 5 actions). Evolve needs a loop of 3 bars or more.</div></div>
+</div>
+<div id="pg2">
+<div class="row"><b style="flex:1;font-size:15px">Library</b><button id="lrd" class="fx">Style 🎲</button><button id="lsv">Save mine</button></div>
+<div class="row" id="lty" style="overflow-x:auto;flex:none"></div>
+<div class="row" id="lst" style="overflow-x:auto;flex:none"></div>
+<input id="lq" placeholder="Search" style="padding:0 8px;height:32px;flex:none">
+<div id="lcards" style="display:flex;flex-direction:column;gap:8px"></div>
+</div>
+<div id="pg3">
+<div class="row"><button id="sp" class="fx" style="flex:1.2;background:#9b111e;border-color:#9b111e">▶ Play song</button><span id="sinfo" style="flex:1;font-size:12px;text-align:right">–</span></div>
+<div class="row"><select id="stp"><option value="">Structure templates ▾</option><option value="gold">Golden: Intro–Hook–Verse–Bridge–Hook–Verse–Outro</option><option value="short">Short: Intro–Hook–Verse–Hook–Outro</option><option value="loop">Just a loop (8 bars)</option></select></div>
+<div class="sec">TIMELINE · tap a block to edit it</div>
+<div class="row" id="tl" style="overflow-x:auto;flex:none"></div>
+<div class="sec">SELECTED BLOCK</div>
+<div class="row"><select id="nbn"></select><select id="nbb"></select></div>
+<div class="row"><select id="nbd"><option value="0">Drums off</option><option value="2">Hats only</option><option value="1">Drums full</option></select><select id="nb8"><option value="0">808 off</option><option value="1">808 on</option></select><select id="nbm"><option value="0">Melody off</option><option value="0.6">Melody soft</option><option value="1">Melody full</option></select></div>
+<div class="row"><button id="nbf" class="fx">Fill</button><button id="nbv" class="fx">Variation</button><button id="nbx" class="fx">Fade out</button></div>
+<div class="row"><button id="nbl" class="fx">◀ Move</button><button id="nbr" class="fx">Move ▶</button><button id="nbc" class="fx">Duplicate</button><button id="nbk" class="fx">Delete</button><button id="nba" class="fx">+ Add</button></div>
+<div class="hint">The song plays your Pad loop (beat, 808, melody) block after block: a block can mute tracks, add a fill on its last bar, or start from the loop's second half for a variation.</div>
+<div class="sec">EXPORT SONG</div>
+<div class="row"><input id="ttl2" placeholder="Title (file name)" maxlength="30" style="flex:1.4;padding:0 8px"><select id="exf2" style="flex:.7"><option value="mp3">MP3</option><option value="wav">WAV</option></select><button id="ex2" class="fx">Export</button></div><div class="hint" id="exs2"></div>
+</div>
+<div id="pg4">
+<div class="row"><b style="flex:1;font-size:15px">808 Lab</b><select id="lpf" style="flex:1.4"></select></div>
+<div class="hint" id="linfo"></div>
+<div id="lsl" style="display:flex;flex-direction:column;gap:4px"></div>
+<div class="row"><button id="lpv1" class="fx">▶ 808 only</button><button id="lpv2" class="fx">▶ + my beat</button></div>
+<div class="row"><button id="lrg" class="fx">↻ Regenerate</button><button id="lfv" class="fx">★ Save favorite</button><button id="lrs" class="fx">Reset</button></div>
+<div class="hint" id="lseed"></div>
+<div class="hint">Every slider acts on the real 808 sound: the preview and the exports use the same settings. Kick / 808 ducking lowers the 808 for a split second on each kick.</div>
+</div>
+<div id="nav"><button id="n1" class="tab on">Pad</button><button id="n2" class="tab">Library</button><button id="n3" class="tab">Song</button><button id="n4" class="tab">808 Lab</button></div><div id="toast"></div>
+<script src="lame.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pad.js"></script>
+<script src="js/generate.js"></script>
+<script src="js/export.js"></script>
+<script src="js/library.js"></script>
+<script src="js/song.js"></script>
+<script src="js/lab808.js"></script>
+<script src="js/init.js"></script>
+<script src="js/memphis.js"></script></body></html>
