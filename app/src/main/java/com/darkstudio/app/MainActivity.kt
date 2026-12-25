@@ -14,7 +14,7 @@ class MainActivity : Activity() {
     web.settings.domStorageEnabled = true
     web.settings.mediaPlaybackRequiresUserGesture = false
     web.settings.allowFileAccessFromFileURLs = true
-    web.loadUrl("file:///android_asset/studio.html")
+    web.loadUrl("file:///android_asset/studio/index.html")
     setContentView(web)
   }
 }
