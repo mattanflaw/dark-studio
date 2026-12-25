@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://https://android.com/apk/res/android">
+<manifest xmlns:android="http://android.com">
   <application android:label="DarkStudio" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
     <activity android:name=".MainActivity" android:exported="true">
       <intent-filter>
